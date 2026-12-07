@@ -3,15 +3,15 @@ pipeline {
 
     environment {
         CONTAINER_NAME = "nestjs-app"
-        IMAGE_NAME = "nesths-image"
-        EMAIL = "techzeen10@gmail.com"
+        IMAGE_NAME = "nestjs-image"
+        EMAIL = "shaikh.ahmed.asif.786@gmail.com"
         PORT = "3000"
     }
 
     stages {
         stage('Clone Repo'){
             steps{
-                git branch: 'main', url: 'https://github.com/farzeen-ali/CI-CD-Pipeline-Using-Jenkins-GitHub-Webhook-Ubuntu-AWS-EC2-Docker.git'
+                git branch: 'main', url: 'https://github.com/Ahmed-Shaikh-10/jen-mail.git'
             }
         }
 
@@ -39,7 +39,7 @@ pipeline {
             steps {
                emailext(
                 subject: "NestJS App Deployed Successfully on EC2!",
-                body: "Your Nest JS app is Deployed! http://13.62.46.106:${PORT}/",
+                body: "Your Nest JS app is Deployed! http://13.53.46.33:${PORT}/",
                 to: "${EMAIL}"
                )
             }
